@@ -1,0 +1,29 @@
+[package]
+name = "envsync-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+envsync-config = { path = "../crates/envsync-config" }
+libfuzzer-sys = "0.4"
+toml = "0.8"
+
+[workspace]
+
+[[bin]]
+name = "toml_spec"
+path = "fuzz_targets/toml_spec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "version_spec"
+path = "fuzz_targets/version_spec.rs"
+test = false
+doc = false
+bench = false

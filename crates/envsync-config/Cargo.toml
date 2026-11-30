@@ -12,3 +12,7 @@ thiserror.workspace = true
 semver.workspace = true
 toml.workspace = true
 validate.workspace = true
+
+[dev-dependencies]
+proptest = { version = "=1.6.0", default-features = false, features = ["std"] }
+tempfile = "3"

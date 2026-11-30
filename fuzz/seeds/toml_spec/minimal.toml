@@ -1,0 +1,4 @@
+[versions]
+node = "22.12.0"
+[services]
+cache = { image = "redis:7-alpine", port = 6379 }

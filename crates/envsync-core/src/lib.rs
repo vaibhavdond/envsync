@@ -1,5 +1,7 @@
 mod detectors;
 mod diff;
+#[cfg(all(test, unix))]
+mod process_tests;
 mod scan;
 
 use std::{
