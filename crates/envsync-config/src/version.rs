@@ -4,6 +4,7 @@ use schemars::JsonSchema;
 use semver::{Version, VersionReq};
 use serde::{Deserialize, Serialize};
 
+/// Exact semantic version, a range such as `>=27.0`, `^1.2` or `~1.2`, or `latest` to accept any valid installed version.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(try_from = "String", into = "String")]
 #[schemars(with = "String")]

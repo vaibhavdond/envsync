@@ -1,0 +1,30 @@
+{
+  "name": "envsync-toml",
+  "displayName": "EnvSync TOML",
+  "description": "Schema association and hover documentation for EnvSync configuration.",
+  "version": "0.1.0",
+  "publisher": "vaibhavdond",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Programming Languages"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaibhavdond/envsync.git",
+    "directory": "editor/vscode"
+  },
+  "extensionDependencies": ["tombi-toml.tombi"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "toml",
+        "filenames": ["envsync.toml", ".envsync.toml"],
+        "configuration": "./envsync.json"
+      }
+    ],
+    "tomlValidation": [
+      {
+        "fileMatch": ["**/envsync.toml", "**/.envsync.toml"],
+        "url": "https://raw.githubusercontent.com/vaibhavdond/envsync/master/schemas/envsync.schema.json"
+      }
+    ]
+  }
+}

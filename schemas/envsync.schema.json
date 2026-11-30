@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnvSpec",
+  "type": "object",
+  "properties": {
+    "env_vars": {
+      "description": "Required and optional environment variable names and configuration values.",
+      "$ref": "#/$defs/EnvVarSpec",
+      "default": {
+        "defaults": {},
+        "optional": [],
+        "overrides": {},
+        "required": []
+      }
+    },
+    "hooks": {
+      "description": "Hook and CI preferences recorded in the configuration.",
+      "$ref": "#/$defs/HooksSpec",
+      "default": {
+        "ci_auto_apply": true,
+        "ci_gate": false,
+        "pre_commit": false
+      }
+    },
+    "output": {
+      "description": "Default presentation options for CLI reports.",
+      "$ref": "#/$defs/OutputSpec",
+      "default": {
+        "color": "auto",
+        "format": "human",
+        "verbosity": "normal"
+      }
+    },
+    "services": {
+      "description": "Named Docker containers to check for image, running state, and published port.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/ServiceSpec"
+      },
+      "default": {}
+    },
+    "tools": {
+      "description": "Command-line tools and their version requirements.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/VersionSpec"
+      },
+      "default": {}
+    },
+    "versions": {
+      "description": "Runtime names and expected versions.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/VersionSpec"
+      },
+      "default": {}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Color": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "always",
+        "never"
+      ]
+    },
+    "EnvVarSpec": {
+      "type": "object",
+      "properties": {
+        "defaults": {
+          "description": "Suggested defaults. Keep secrets out of this file.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "optional": {
+          "description": "Variables that may be absent.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "overrides": {
+          "description": "Configured override values. Keep secrets out of this file.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "required": {
+          "description": "Variables that must have a nonempty value.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "HooksSpec": {
+      "type": "object",
+      "properties": {
+        "ci_auto_apply": {
+          "description": "Records the preference for CI remediation. The current Action only checks drift.",
+          "type": "boolean",
+          "default": true
+        },
+        "ci_gate": {
+          "description": "Records the preference for a CI drift gate.",
+          "type": "boolean",
+          "default": false
+        },
+        "pre_commit": {
+          "description": "Records the preference for a pre-commit hook.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "OutputFormat": {
+      "type": "string",
+      "enum": [
+        "human",
+        "json",
+        "sarif"
+      ]
+    },
+    "OutputSpec": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "Terminal color policy for human reports.",
+          "$ref": "#/$defs/Color",
+          "default": "auto"
+        },
+        "format": {
+          "description": "Report format used when the CLI format flag is absent.",
+          "$ref": "#/$defs/OutputFormat",
+          "default": "human"
+        },
+        "verbosity": {
+          "description": "Amount of diagnostic output.",
+          "$ref": "#/$defs/Verbosity",
+          "default": "normal"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceSpec": {
+      "type": "object",
+      "properties": {
+        "env": {
+          "description": "Environment values for manual service setup.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "health_check": {
+          "description": "Custom health check for manual service setup.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
+          "description": "Expected Docker image reference.",
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "description": "Expected published port on the host.",
+          "type": "integer",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 1
+        },
+        "volumes": {
+          "description": "Volume mappings for manual service setup.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "port"
+      ]
+    },
+    "Verbosity": {
+      "type": "string",
+      "enum": [
+        "quiet",
+        "normal",
+        "verbose"
+      ]
+    },
+    "VersionSpec": {
+      "description": "Exact semantic version, a range such as `>=27.0`, `^1.2` or `~1.2`, or `latest` to accept any valid installed version.",
+      "type": "string"
+    }
+  }
+}

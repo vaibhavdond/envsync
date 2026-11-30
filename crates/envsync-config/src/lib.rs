@@ -14,11 +14,17 @@ pub use version::VersionSpec;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct EnvSpec {
+    /// Runtime names and expected versions.
     pub versions: BTreeMap<String, VersionSpec>,
+    /// Command-line tools and their version requirements.
     pub tools: BTreeMap<String, VersionSpec>,
+    /// Required and optional environment variable names and configuration values.
     pub env_vars: EnvVarSpec,
+    /// Named Docker containers to check for image, running state, and published port.
     pub services: BTreeMap<String, ServiceSpec>,
+    /// Hook and CI preferences recorded in the configuration.
     pub hooks: HooksSpec,
+    /// Default presentation options for CLI reports.
     pub output: OutputSpec,
 }
 
@@ -63,24 +69,33 @@ impl EnvSpec {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct EnvVarSpec {
+    /// Variables that must have a nonempty value.
     pub required: Vec<String>,
+    /// Variables that may be absent.
     pub optional: Vec<String>,
+    /// Suggested defaults. Keep secrets out of this file.
     pub defaults: BTreeMap<String, String>,
+    /// Configured override values. Keep secrets out of this file.
     pub overrides: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, Validate)]
 #[serde(deny_unknown_fields)]
 pub struct ServiceSpec {
+    /// Expected Docker image reference.
     #[validate(custom(function = "validate_image"))]
     #[schemars(length(min = 1))]
     pub image: String,
+    /// Expected published port on the host.
     #[validate(range(min = 1))]
     #[schemars(range(min = 1))]
     pub port: u16,
+    /// Custom health check for manual service setup.
     pub health_check: Option<String>,
+    /// Environment values for manual service setup.
     #[serde(default)]
     pub env: BTreeMap<String, String>,
+    /// Volume mappings for manual service setup.
     #[serde(default)]
     pub volumes: Vec<String>,
 }
@@ -95,8 +110,11 @@ fn validate_image(image: &str) -> Result<(), validate::ValidationError> {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HooksSpec {
+    /// Records the preference for a pre-commit hook.
     pub pre_commit: bool,
+    /// Records the preference for a CI drift gate.
     pub ci_gate: bool,
+    /// Records the preference for CI remediation. The current Action only checks drift.
     pub ci_auto_apply: bool,
 }
 
@@ -113,8 +131,11 @@ impl Default for HooksSpec {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct OutputSpec {
+    /// Terminal color policy for human reports.
     pub color: Color,
+    /// Amount of diagnostic output.
     pub verbosity: Verbosity,
+    /// Report format used when the CLI format flag is absent.
     pub format: OutputFormat,
 }
 
