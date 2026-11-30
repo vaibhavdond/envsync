@@ -1,0 +1,8 @@
+[package]
+name = "envsync-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "envsync"
+path = "src/main.rs"

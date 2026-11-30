@@ -1,0 +1,12 @@
+[package]
+name = "envsync-config"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+semver.workspace = true
+toml.workspace = true
+validate.workspace = true
