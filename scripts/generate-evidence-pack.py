@@ -112,7 +112,7 @@ def main():
         (pack / "codex-logs").mkdir()
         for log in sorted(log_dir.glob("*.md")):
             shutil.copyfile(log, pack / "codex-logs" / log.name)
-        for name in ("AGENTS.md", "README.md", "SPEC.md"):
+        for name in ("AGENTS.md", "CHANGELOG.md", "README.md", "SPEC.md"):
             shutil.copyfile(ROOT / name, pack / name)
         shutil.copyfile(ROOT / ".github/contest-checklist.md", pack / "contest-checklist.md")
 

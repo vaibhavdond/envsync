@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Published Homebrew and Scoop installers for the `v0.1.0` archives.
+- Enabled publication of the four MIT-licensed workspace crates to crates.io on tagged releases. The `vaibhavdond-envsync` package installs the `envsync` executable.
+- Added the `@envsync/cli` npm wrapper. Its version follows the Cargo workspace version, and its installer verifies the native release archive with SHA-256.
 
 ## 0.1.0
 

@@ -14,7 +14,7 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 | Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
 | Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
 | npm | Wrapper for x86-64 Linux, Apple Silicon macOS, and x86-64 Windows. Registry publication is pending. |
-| Cargo | Install from a checkout with Rust 1.82 or newer. The crates.io package name will be `vaibhavdond-envsync`. |
+| Cargo | Install from a checkout with Rust 1.82 or newer. Registry publication is pending. |
 | Binary | Download a signed-checksum release archive for your platform |
 
 [EnvSync v0.1.0 release and signed checksums](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0)
@@ -33,14 +33,23 @@ scoop bucket add envsync https://github.com/vaibhavdond/scoop-bucket
 scoop install envsync
 ```
 
-### Cargo and standalone binaries
+### Cargo
 
-From the repository root, install with Cargo.
+After the first crates.io publication, install the `vaibhavdond-envsync` crate. It installs the `envsync` executable.
+
+```sh
+cargo install --locked vaibhavdond-envsync
+envsync --version
+```
+
+For a source install, run this from the repository root.
 
 ```sh
 cargo install --locked --path crates/envsync-cli
 envsync --version
 ```
+
+### Standalone binaries
 
 For a release archive, extract it and place the executable on your PATH. The release includes `sha256sums.txt` and a Sigstore bundle. Verify the bundle before comparing the archive’s SHA-256 hash. This example verifies the `v0.1.0` checksum manifest.
 
@@ -55,7 +64,14 @@ Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash -Algorithm 
 
 ### npm
 
-Once published, install with `npm install -g @envsync/cli`. The wrapper requires Node.js 22 or newer and downloads the native binary for its package version. [Wrapper documentation](npm/README.md)
+After the first npm publication, install the wrapper globally.
+
+```sh
+npm i -g @envsync/cli
+envsync --version
+```
+
+The wrapper requires Node.js 22 or newer and `tar` on PATH. It downloads the native binary for its package version and verifies the archive checksum. [Wrapper documentation](npm/README.md)
 
 ## Quickstart
 
