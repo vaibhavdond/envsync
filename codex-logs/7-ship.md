@@ -44,6 +44,9 @@
 - The npm publish job failed. The public `@envsync/cli` package belongs to a separate repository and already has a higher version. Registry installation instructions for this project are pending a package name. [npm job](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141883240965)
 - After the account email was verified, the Cargo retry passed. Verified v0.1.1 is listed for `vaibhavdond-envsync`, `envsync-config`, `envsync-core`, and `envsync-action`. [Cargo retry](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141886460605)
 - The maintainer selected `@envsync/envsync-cli`. The renamed package passed the release-binary smoke test. npm rejected publication with HTTP 403 and requires interactive two-factor authentication or a granular publishing token with Bypass 2FA enabled. [npm retry](https://github.com/vaibhavdond/envsync/actions/runs/46430255921/job/141887803831)
+- With an updated token, npm returned HTTP 404 on the package upload. Registry publication of `@envsync/envsync-cli` remains pending. [npm retry with updated token](https://github.com/vaibhavdond/envsync/actions/runs/46430966278/job/141890322231)
+- After the maintainer granted scope access, npm still returned HTTP 404 on upload. [Scope permission retry](https://github.com/vaibhavdond/envsync/actions/runs/46431306405/job/141891520046)
+- Updated the Homebrew and Scoop installers to use the v0.1.1 binaries and their release checksums. [Homebrew update](https://github.com/vaibhavdond/homebrew-tap/commit/ab820c09cb08bc8bbd44138f9386e43aef415f34) · [Scoop update](https://github.com/vaibhavdond/scoop-bucket/commit/69c917c43dfdc2498b03db7a57c01f639f6330a0)
 
 ## Conversation
 
