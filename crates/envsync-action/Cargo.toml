@@ -3,7 +3,12 @@ name = "envsync-action"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = true
+license.workspace = true
+repository.workspace = true
+description = "GitHub Actions adapter for EnvSync drift checks and SARIF reports"
+categories = ["development-tools"]
+keywords = ["envsync","github-actions","sarif","ci"]
 
 [dependencies]
 clap.workspace = true

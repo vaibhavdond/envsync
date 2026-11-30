@@ -20,7 +20,7 @@ use indicatif::{ProgressBar, ProgressDrawTarget};
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 #[derive(Parser)]
-#[command(version, about = "Check and repair development environment drift", styles = help_styles())]
+#[command(name = "envsync", version, about = "Check and repair development environment drift", styles = help_styles())]
 struct Cli {
     #[arg(long, global = true, default_value = "envsync.toml")]
     config: PathBuf,

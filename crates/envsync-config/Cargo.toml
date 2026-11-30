@@ -3,7 +3,14 @@ name = "envsync-config"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = true
+license.workspace = true
+repository.workspace = true
+description = "Typed TOML configuration and JSON Schema for EnvSync"
+categories = ["config","development-tools"]
+keywords = ["envsync","toml","configuration","json-schema"]
+# This test compares against the repository-level SPEC.md.
+exclude = ["tests/specification.rs"]
 
 [dependencies]
 serde.workspace = true

@@ -22,7 +22,7 @@ def main():
     executable = Path("target") / target / "release" / binary
     readme = Path("README.md")
     changelog = Path("CHANGELOG.md")
-    files = [executable, readme, changelog]
+    files = [executable, readme, changelog, Path("LICENSE")]
     dist = Path("dist")
     dist.mkdir(exist_ok=True)
     stem = dist / f"envsync-{version}-{target}"

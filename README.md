@@ -4,7 +4,7 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 
 [![CI](https://github.com/vaibhavdond/envsync/actions/workflows/ci.yml/badge.svg)](https://github.com/vaibhavdond/envsync/actions/workflows/ci.yml)
 [![Coverage](https://github.com/vaibhavdond/envsync/actions/workflows/coverage.yml/badge.svg)](https://github.com/vaibhavdond/envsync/actions/workflows/coverage.yml)
-![License: unspecified](https://img.shields.io/badge/license-unspecified-lightgrey)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Workspace crate version: 0.1.0](https://img.shields.io/badge/crate-0.1.0-blue)](Cargo.toml)
 
 ## Install
@@ -14,7 +14,7 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 | Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
 | Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
 | npm | Registry package pending |
-| Cargo | Install from a checkout with Rust 1.82 or newer. Crates.io publication is pending. |
+| Cargo | Install from a checkout with Rust 1.82 or newer. The crates.io package name will be `vaibhavdond-envsync`. |
 | Binary | Download a signed-checksum release archive for your platform |
 
 [EnvSync v0.1.0 release and signed checksums](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0)

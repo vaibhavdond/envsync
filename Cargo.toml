@@ -6,7 +6,8 @@ resolver = "2"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
-publish = false
+license = "MIT"
+repository = "https://github.com/vaibhavdond/envsync"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

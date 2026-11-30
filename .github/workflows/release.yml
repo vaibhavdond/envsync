@@ -86,3 +86,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes -- "$GITHUB_REF_NAME" dist/*
+
+  publish-crates:
+    name: Publish crates.io workspace
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Publish workspace crates
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "::error::Configure the CARGO_REGISTRY_TOKEN repository secret to publish to crates.io."
+            exit 1
+          fi
+          cargo publish --locked --workspace

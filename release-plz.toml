@@ -5,7 +5,7 @@ git_release_enable = false
 release_always = false
 
 [[package]]
-name = "envsync-cli"
+name = "vaibhavdond-envsync"
 changelog_update = true
 changelog_path = "CHANGELOG.md"
 changelog_include = ["envsync-config", "envsync-core", "envsync-action"]

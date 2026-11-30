@@ -3,7 +3,12 @@ name = "envsync-core"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-publish.workspace = true
+publish = true
+license.workspace = true
+repository.workspace = true
+description = "Development environment detection and drift comparison for EnvSync"
+categories = ["development-tools"]
+keywords = ["envsync","drift","runtime","environment"]
 
 [dependencies]
 envsync-config.workspace = true
