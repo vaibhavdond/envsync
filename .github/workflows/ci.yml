@@ -81,5 +81,10 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-fuzz
-      - run: cargo fuzz run toml_spec fuzz/seeds/toml_spec -- -runs=10000
-      - run: cargo fuzz run version_spec fuzz/seeds/version_spec -- -runs=10000
+      - name: Run seeded fuzz targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r fuzz/seeds "$RUNNER_TEMP/envsync-fuzz"
+          cargo fuzz run --target x86_64-unknown-linux-gnu toml_spec "$RUNNER_TEMP/envsync-fuzz/toml_spec" -- -runs=10000
+          cargo fuzz run --target x86_64-unknown-linux-gnu version_spec "$RUNNER_TEMP/envsync-fuzz/version_spec" -- -runs=10000

@@ -21,10 +21,10 @@ jobs:
           tool: cargo-tarpaulin
       - run: mkdir -p coverage/config coverage/core
       - name: Config line coverage (90% minimum)
-        run: cargo tarpaulin --engine llvm --locked -p envsync-config --fail-under 90 --out Json Html --output-dir coverage/config --exclude-files '*/tests/*'
+        run: cargo tarpaulin --engine llvm --locked -p envsync-config --fail-under 90 --out Json Html --output-dir coverage/config --include-files 'crates/envsync-config/src/**/*.rs'
       - name: Core line coverage (90% minimum)
         if: success() || failure()
-        run: cargo tarpaulin --engine llvm --locked -p envsync-core --fail-under 90 --out Json Html --output-dir coverage/core --exclude-files '*/src/process_tests.rs'
+        run: cargo tarpaulin --engine llvm --locked -p envsync-core --fail-under 90 --out Json Html --output-dir coverage/core --include-files 'crates/envsync-core/src/**/*.rs' --exclude-files '*/src/process_tests.rs'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
