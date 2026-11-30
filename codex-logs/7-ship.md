@@ -92,3 +92,9 @@ Published the [Homebrew formula](https://github.com/vaibhavdond/homebrew-tap/blo
 Crates.io publication is pending. Cargo’s dry run found all four crates marked `publish = false`, no publishing credentials were available, and the project license is unspecified. The optional npm wrapper was skipped.
 
 Pushed the installer docs and versioned workspace dependencies in `[ship]` commit `1735d53`. The working tree is clean.
+
+## v0.1.1 contest release
+
+- Tagged commit `15575c4` bumps the workspace, npm wrapper, and VS Code extension to 0.1.1.
+- The release workflow passed packaging, tests, and binary smoke checks on Linux x86-64, Apple Silicon macOS, and Windows x86-64. [Release run](https://github.com/vaibhavdond/envsync/actions/runs/46426350946)
+- Cargo and npm publication require their respective GitHub Actions credentials. The Evidence Pack verification record captures the job outcomes.

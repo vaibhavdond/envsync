@@ -13,11 +13,11 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 | --- | --- |
 | Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
 | Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
-| Cargo | `cargo install vaibhavdond-envsync` after the next tag’s crates.io publish job succeeds. Or build from source with Rust 1.82+. |
-| npm | `npm install -g @envsync/cli` after the next tag’s npm publish job succeeds. The wrapper downloads the platform binary. |
+| Cargo | `cargo install vaibhavdond-envsync` once crates.io publication is complete. You can build from source now with Rust 1.82+. |
+| npm | `npm install -g @envsync/cli` once npm publication is complete. The wrapper downloads the platform binary. |
 | Binary | Download a signed-checksum release archive for your platform |
 
-[GitHub releases and signed checksums](https://github.com/vaibhavdond/envsync/releases)
+[v0.1.1 binaries and signed checksums](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.1)
 
 ### Homebrew
 
@@ -35,7 +35,7 @@ scoop install envsync
 
 ### Cargo
 
-After the first crates.io publication, install the `vaibhavdond-envsync` crate. It installs the `envsync` executable.
+Crates.io publication is pending for v0.1.1. Once published, install the `vaibhavdond-envsync` crate. It installs the `envsync` executable.
 
 ```sh
 cargo install vaibhavdond-envsync
@@ -51,11 +51,11 @@ envsync --version
 
 ### Standalone binaries
 
-For a release archive, extract it and place the executable on your PATH. The release includes `sha256sums.txt` and a Sigstore bundle. Verify the bundle before comparing the archive’s SHA-256 hash. This example verifies the `v0.1.0` checksum manifest.
+For a release archive, extract it and place the executable on your PATH. The release includes `sha256sums.txt` and a Sigstore bundle. Verify the bundle before comparing the archive’s SHA-256 hash. This example verifies the `v0.1.1` checksum manifest.
 
 ```sh
 cosign verify-blob --bundle sha256sums.txt.sigstore.json \
-  --certificate-identity 'https://github.com/vaibhavdond/envsync/.github/workflows/release.yml@refs/tags/v0.1.0' \
+  --certificate-identity 'https://github.com/vaibhavdond/envsync/.github/workflows/release.yml@refs/tags/v0.1.1' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   sha256sums.txt
 ```
@@ -64,10 +64,10 @@ Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash -Algorithm 
 
 ### npm
 
-After the first npm publication, install the wrapper globally.
+npm publication is pending for v0.1.1. Once published, install the wrapper globally.
 
 ```sh
-npm i -g @envsync/cli
+npm install -g @envsync/cli
 envsync --version
 ```
 
