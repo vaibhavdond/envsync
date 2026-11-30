@@ -1,11 +1,6 @@
 # @envsync/cli
 
-Install the EnvSync native CLI through npm.
-
-```sh
-npm install -g @envsync/cli
-envsync --version
-```
+This repository’s npm wrapper is awaiting registry publication. The name `@envsync/cli` is registered to a separate project.
 
 Requires Node.js 22 or newer, `tar` on PATH, and access to the project's GitHub Releases. Windows uses the system `tar.exe` with ZIP support. Supported platforms are x86-64 Linux (GNU libc), Apple Silicon macOS, and x86-64 Windows.
 

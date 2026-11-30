@@ -1,5 +1,7 @@
 # EnvSync CLI reference
 
+See the [installation guide](../README.md#install) for Cargo, npm, and standalone binaries. All install methods expose the same `envsync` command.
+
 The reference below comes from `envsync --help`. The executable name is shown without the Windows `.exe` suffix.
 
 ```text

@@ -37,6 +37,12 @@
 - ✅ **Cargo (crates.io)** publishing configured for the next tag with `CARGO_REGISTRY_TOKEN`
 - ✅ **npm (@envsync/cli)** publishing configured for the next tag with `NPM_TOKEN`
 
+## v0.1.1 release verification
+
+- GitHub published v0.1.1 with all three native archives, the VS Code package, and signed checksums. [Release](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.1)
+- Crates.io rejected publication because the publishing account's email address needs verification. No workspace crate was listed at version 0.1.1 when checked. [Cargo job](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141883240879)
+- The npm publish job failed. The public `@envsync/cli` package belongs to a separate repository and already has a higher version. Registry installation instructions for this project are pending a package name. [npm job](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141883240965)
+
 ## Conversation
 
 ### User

@@ -4,6 +4,8 @@
 
 ## 0.1.1
 
+The GitHub release includes three native archives, a Sigstore-signed checksum manifest, and a matching VS Code package. Registry publication is pending crates.io account email verification and selection of an npm package name.
+
 - Enabled publication of the four MIT-licensed workspace crates to crates.io on tagged releases. The `vaibhavdond-envsync` package installs the `envsync` executable.
 - Added the `@envsync/cli` npm wrapper. Its version follows the Cargo workspace version, and its installer verifies the native release archive with SHA-256.
 - Included the MIT license in each distributed archive and released a matching VS Code package.
