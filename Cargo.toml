@@ -24,5 +24,5 @@ envsync-core = { version = "0.1.1", path = "crates/envsync-core" }
 clap = { version = "4.5", features = ["derive"] }
 clap_complete = "4.5"
 anstyle = "1"
-indicatif = "0.17"
+indicatif = "0.18"
 colored = "2"
