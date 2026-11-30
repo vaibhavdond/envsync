@@ -109,35 +109,8 @@ jobs:
   publish-npm:
     name: Publish npm wrapper
     needs: publish
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          registry-url: https://registry.npmjs.org
-          package-manager-cache: false
-      - name: Sync npm version from Cargo
-        run: python scripts/package-release.py --sync-npm-version
-      - name: Smoke-test the downloadable binary
-        working-directory: npm
-        run: |
-          npm run postinstall
-          node bin/envsync.js --version
-          npm pack --dry-run
-      - name: Publish public package
-        working-directory: npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::Configure the NPM_TOKEN repository secret to publish @envsync/cli."
-            exit 1
-          fi
-          npm publish --access public
+    uses: ./.github/workflows/publish-npm.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

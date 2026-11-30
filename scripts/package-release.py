@@ -12,7 +12,7 @@ import zipfile
 def main():
     with Path("Cargo.toml").open("rb") as manifest:
         version = tomllib.load(manifest)["workspace"]["package"]["version"]
-    tag = os.environ["GITHUB_REF_NAME"]
+    tag = os.environ.get("ENVSYNC_RELEASE_TAG", os.environ.get("GITHUB_REF_NAME"))
     if tag != f"v{version}":
         raise SystemExit(f"Tag {tag!r} must match workspace version v{version}")
     if sys.argv[1:] == ["--check-tag"]:

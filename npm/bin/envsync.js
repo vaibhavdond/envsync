@@ -9,7 +9,7 @@ const result = spawnSync(binary, process.argv.slice(2), { stdio: "inherit" });
 
 if (result.error) {
   console.error(result.error.code === "ENOENT"
-    ? "EnvSync binary is missing. Run npm rebuild -g @envsync/cli with lifecycle scripts enabled."
+    ? "EnvSync binary is missing. Run npm rebuild -g @envsync/envsync-cli with lifecycle scripts enabled."
     : `Could not start EnvSync: ${result.error.message}`);
   process.exitCode = 1;
 } else if (result.signal && process.platform !== "win32") {

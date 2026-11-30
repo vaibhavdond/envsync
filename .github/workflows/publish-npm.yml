@@ -1,0 +1,58 @@
+name: Publish npm package
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub release tag matching the checkout's Cargo version
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      NPM_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish npm wrapper
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Sync npm version from Cargo
+        env:
+          ENVSYNC_RELEASE_TAG: ${{ inputs.tag }}
+        run: python scripts/package-release.py --sync-npm-version
+      - name: Smoke-test the downloadable binary
+        working-directory: npm
+        run: |
+          npm run postinstall
+          node bin/envsync.js --version
+          npm pack --dry-run
+      - name: Publish public package
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Configure the NPM_TOKEN repository secret to publish @envsync/envsync-cli."
+            exit 1
+          fi
+          npm publish --access public
