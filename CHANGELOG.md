@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-The first version under development is 0.1.0. Entries summarize the repository’s stage-prefixed commit history.
+## 0.1.0
+
+Initial release. Entries summarize the repository’s stage-prefixed commit history.
 
 ### Added
 
 - A typed TOML environment specification with exact versions, ranges, and generated JSON Schema.
 - Runtime, tool, variable presence, and Docker service drift checks with human, JSON, and SARIF output.
 - POSIX and PowerShell fix previews, confirmed Docker fixes, terminal dashboard, and shell completions.
-- A Docker-based GitHub Action, cross-platform CI, and a manual draft release workflow.
+- A Docker-based GitHub Action, cross-platform CI, and tagged GitHub releases with signed checksum manifests.
 - Fixture-driven smoke tests, property tests, parser fuzzing, and per-crate coverage gates.
 - Architecture decision records, install and CLI guides, checked-in JSON Schema, and VS Code integration.
 

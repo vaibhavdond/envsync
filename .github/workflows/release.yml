@@ -1,12 +1,8 @@
-name: Draft release
+name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Existing Git tag to package, such as v0.1.0
-        required: true
-        type: string
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -16,49 +12,77 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            binary: envsync
-            asset: envsync-linux-x86_64
-          - os: macos-latest
-            binary: envsync
-            asset: envsync-macos-arm64
-          - os: windows-latest
-            binary: envsync.exe
-            asset: envsync-windows-x86_64.exe
+          - {os: ubuntu-latest, target: x86_64-unknown-linux-gnu, binary: envsync}
+          - {os: macos-latest, target: aarch64-apple-darwin, binary: envsync}
+          - {os: windows-latest, target: x86_64-pc-windows-msvc, binary: envsync.exe}
+    env:
+      TARGET: ${{ matrix.target }}
+      BINARY: ${{ matrix.binary }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo build --release --locked --bin envsync
-      - name: Prepare release binary
-        shell: bash
-        env:
-          BINARY: ${{ matrix.binary }}
-          ASSET: ${{ matrix.asset }}
+        with:
+          targets: ${{ matrix.target }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the tag version
+        run: python scripts/package-release.py --check-tag
+      - name: Build
+        run: cargo build --release --locked --bin envsync --target "${{ matrix.target }}"
+      - name: Test
+        run: cargo test --workspace --release --locked --target "${{ matrix.target }}"
+      - name: Smoke-test the release binary
         run: |
-          mkdir -p dist
-          cp "target/release/$BINARY" "dist/$ASSET"
+          python -m pip install jsonschema==4.25.1
+          python tests/smoke/run.py target/${{ matrix.target }}/release/envsync
+      - name: Package
+        run: python scripts/package-release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.asset }}
-          path: dist/${{ matrix.asset }}
+          name: archive-${{ matrix.target }}
+          path: dist/envsync-*
           if-no-files-found: error
 
-  draft:
+  publish:
     needs: package
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
+      id-token: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: editor/vscode
       - uses: actions/download-artifact@v4
         with:
+          pattern: archive-*
           path: dist
           merge-multiple: true
-      - name: Create draft
+      - name: Generate checksums
+        run: |
+          shopt -s nullglob
+          extensions=(editor/vscode/*.vsix)
+          if (( ${#extensions[@]} )); then cp "${extensions[@]}" dist/; fi
+          cd dist
+          sha256sum envsync-*.tar.gz envsync-*.zip *.vsix > sha256sums.txt
+      - uses: sigstore/cosign-installer@v4.1.0
+      - name: Sign and verify the checksum manifest
+        working-directory: dist
+        run: |
+          cosign sign-blob --yes --bundle sha256sums.txt.sigstore.json sha256sums.txt
+          cosign verify-blob --bundle sha256sums.txt.sigstore.json \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@$GITHUB_REF" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com sha256sums.txt
+          sha256sum --check sha256sums.txt
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag }}
-        run: gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes -- "$RELEASE_TAG" dist/*
+        run: gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes -- "$GITHUB_REF_NAME" dist/*
