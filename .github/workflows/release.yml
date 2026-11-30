@@ -61,7 +61,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: editor/vscode
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: archive-*
           path: dist
