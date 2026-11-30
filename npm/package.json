@@ -1,0 +1,16 @@
+{
+  "name": "@envsync/cli",
+  "version": "0.1.0",
+  "description": "Check and repair development environment drift with EnvSync",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaibhavdond/envsync.git",
+    "directory": "npm"
+  },
+  "engines": { "node": ">=22" },
+  "bin": { "envsync": "bin/envsync.js" },
+  "scripts": { "postinstall": "node index.js" },
+  "files": ["index.js", "bin/envsync.js", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" }
+}

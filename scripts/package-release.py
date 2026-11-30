@@ -1,5 +1,6 @@
 """Package the native EnvSync binary for a version tag."""
 
+import json
 import os
 from pathlib import Path
 import sys
@@ -15,6 +16,13 @@ def main():
     if tag != f"v{version}":
         raise SystemExit(f"Tag {tag!r} must match workspace version v{version}")
     if sys.argv[1:] == ["--check-tag"]:
+        return
+    if sys.argv[1:] == ["--sync-npm-version"]:
+        path = Path("npm/package.json")
+        package = json.loads(path.read_text(encoding="utf-8"))
+        if package["version"] != version:
+            package["version"] = version
+            path.write_text(json.dumps(package, indent=2) + "\n", encoding="utf-8")
         return
 
     target = os.environ["TARGET"]

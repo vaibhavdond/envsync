@@ -13,7 +13,7 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 | --- | --- |
 | Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
 | Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
-| npm | Registry package pending |
+| npm | Wrapper for x86-64 Linux, Apple Silicon macOS, and x86-64 Windows. Registry publication is pending. |
 | Cargo | Install from a checkout with Rust 1.82 or newer. The crates.io package name will be `vaibhavdond-envsync`. |
 | Binary | Download a signed-checksum release archive for your platform |
 
@@ -52,6 +52,10 @@ cosign verify-blob --bundle sha256sums.txt.sigstore.json \
 ```
 
 Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash -Algorithm SHA256` on Windows to calculate the archive hash. Compare it with the entry for that filename in the verified manifest.
+
+### npm
+
+Once published, install with `npm install -g @envsync/cli`. The wrapper requires Node.js 22 or newer and downloads the native binary for its package version. [Wrapper documentation](npm/README.md)
 
 ## Quickstart
 
