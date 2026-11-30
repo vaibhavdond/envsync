@@ -48,8 +48,11 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-audit,cargo-deny
-      - run: cargo audit
-      - run: cargo deny --locked check bans licenses sources
+      - name: Audit the locked dependencies for RustSec advisories
+        run: cargo audit
+      - name: Check dependency bans, licenses, and sources
+        if: success() || failure()
+        run: cargo deny --locked check bans licenses sources
 
   action-image:
     name: Action image on Rust 1.82

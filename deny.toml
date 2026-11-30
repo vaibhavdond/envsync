@@ -10,3 +10,11 @@ allow = [
     "Unicode-3.0",
     "Zlib",
 ]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
