@@ -42,6 +42,8 @@
 - GitHub published v0.1.1 with all three native archives, the VS Code package, and signed checksums. [Release](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.1)
 - Crates.io rejected publication because the publishing account's email address needs verification. No workspace crate was listed at version 0.1.1 when checked. [Cargo job](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141883240879)
 - The npm publish job failed. The public `@envsync/cli` package belongs to a separate repository and already has a higher version. Registry installation instructions for this project are pending a package name. [npm job](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141883240965)
+- After the account email was verified, the Cargo retry passed. Verified v0.1.1 is listed for `vaibhavdond-envsync`, `envsync-config`, `envsync-core`, and `envsync-action`. [Cargo retry](https://github.com/vaibhavdond/envsync/actions/runs/46426350946/job/141886460605)
+- The maintainer selected `@envsync/envsync-cli`. The renamed package passed the release-binary smoke test. npm rejected publication with HTTP 403 and requires interactive two-factor authentication or a granular publishing token with Bypass 2FA enabled. [npm retry](https://github.com/vaibhavdond/envsync/actions/runs/46430255921/job/141887803831)
 
 ## Conversation
 

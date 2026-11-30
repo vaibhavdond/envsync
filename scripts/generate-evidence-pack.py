@@ -130,6 +130,8 @@ def main():
             shutil.copyfile(ROOT / name, pack / name)
         shutil.copytree(ROOT / "docs/cli", pack / "docs/cli")
         shutil.copyfile(ROOT / "docs/cli-reference.md", pack / "docs/cli-reference.md")
+        (pack / "npm").mkdir()
+        shutil.copyfile(ROOT / "npm/README.md", pack / "npm/README.md")
         shutil.copyfile(ROOT / ".github/contest-checklist.md", pack / "contest-checklist.md")
 
         audit = gh("run", "view", ci["databaseId"], "--job", audit_job["databaseId"], "--log")
@@ -153,7 +155,8 @@ def main():
             f"- [Dependency audit]({ci['url']}/job/{audit_job['databaseId']})\n"
             f"- [Release workflow]({release_run['url']})\n"
             f"- Crates.io publish job: {release_jobs.get('Publish crates.io workspace', 'unavailable')}\n"
-            f"- npm publish job: {release_jobs.get('Publish npm wrapper', 'unavailable')}\n"
+            f"- Tagged npm publish job: {release_jobs.get('Publish npm wrapper', 'unavailable')}\n"
+            f"- [Registry follow-up results](codex-logs/7-ship.md#v011-release-verification)\n"
             f"- [Published release]({release_url})\n"
             f"- [Homebrew formula](https://github.com/vaibhavdond/homebrew-tap/blob/main/Formula/envsync.rb)\n"
             f"- [Scoop manifest](https://github.com/vaibhavdond/scoop-bucket/blob/main/bucket/envsync.json)\n",

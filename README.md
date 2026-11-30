@@ -13,8 +13,8 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 | --- | --- |
 | Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
 | Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
-| Cargo | Build from source now with Rust 1.82+. The crates.io command will be `cargo install vaibhavdond-envsync` once publication succeeds. |
-| npm | Registry publication of `@envsync/envsync-cli` is pending. The wrapper downloads the matching platform binary. |
+| Cargo | `cargo install vaibhavdond-envsync` |
+| npm | `npm install -g @envsync/envsync-cli` after registry publication. The wrapper downloads the matching platform binary. |
 | Binary | Download a signed-checksum release archive for your platform |
 
 [v0.1.1 binaries and signed checksums](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.1)
@@ -35,14 +35,14 @@ scoop install envsync
 
 ### Cargo
 
-The v0.1.1 crates.io upload is pending account email verification. After publication, install the `vaibhavdond-envsync` crate to get the `envsync` executable.
+Install the published `vaibhavdond-envsync` crate to get the `envsync` executable.
 
 ```sh
 cargo install vaibhavdond-envsync
 envsync --version
 ```
 
-For a source install, run this from the repository root.
+For a source install with Rust 1.82 or newer, run this from the repository root.
 
 ```sh
 cargo install --locked --path crates/envsync-cli
@@ -64,7 +64,7 @@ Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash -Algorithm 
 
 ### npm
 
-The npm registry listing for `@envsync/envsync-cli` is pending. The wrapper requires Node.js 22 or newer and `tar` on PATH. It downloads the native binary for its package version and verifies the archive checksum. [Wrapper documentation](npm/README.md)
+Publication of `@envsync/envsync-cli` is pending npm publishing authorization. The wrapper requires Node.js 22 or newer and `tar` on PATH. It downloads the native binary for its package version and verifies the archive checksum. [Wrapper documentation](npm/README.md)
 
 ## Quickstart
 
