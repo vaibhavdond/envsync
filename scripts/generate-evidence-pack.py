@@ -38,6 +38,20 @@ def successful_run(workflow, *filters):
     raise ValueError(f"No successful {workflow} push run for {' '.join(filters)}.")
 
 
+def published_release_run(tag):
+    runs = json.loads(gh("run", "list", "--workflow", "release.yml", "--event", "push",
+                         "--branch", tag, "--status", "completed", "--limit", 20,
+                         "--json", "databaseId,url"))
+    for run in runs:
+        jobs = json.loads(gh("run", "view", run["databaseId"], "--json", "jobs"))["jobs"]
+        if any(job["conclusion"] == "success" and any(
+            step["name"] == "Publish GitHub Release" and step["conclusion"] == "success"
+            for step in job["steps"]
+        ) for job in jobs):
+            return run, {job["name"]: job["conclusion"] for job in jobs}
+    raise ValueError(f"No completed Release workflow successfully published {tag}.")
+
+
 def collect_release(tag, directory):
     release = json.loads(gh("release", "view", tag, "--json", "assets,isDraft,url,tagName"))
     version = tag.removeprefix("v")
@@ -73,7 +87,7 @@ def collect_release(tag, directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tag", default="v0.1.0", help="Published release tag.")
+    parser.add_argument("--tag", default="v0.1.1", help="Published release tag.")
     parser.add_argument("--sha", help="Full commit SHA to select CI and Coverage runs. Default is HEAD.")
     parser.add_argument("--output", type=Path, default=ROOT / "evidence-pack.zip")
     args = parser.parse_args()
@@ -93,7 +107,7 @@ def main():
 
     ci = successful_run("ci.yml", "--commit", sha)
     coverage = successful_run("coverage.yml", "--commit", sha)
-    release_run = successful_run("release.yml", "--branch", args.tag)
+    release_run, release_jobs = published_release_run(args.tag)
     details = json.loads(gh("run", "view", ci["databaseId"], "--json", "jobs"))
     audit_job = next(
         (job for job in details["jobs"] if job["name"] == "Dependency audit and policy"
@@ -114,6 +128,8 @@ def main():
             shutil.copyfile(log, pack / "codex-logs" / log.name)
         for name in ("AGENTS.md", "CHANGELOG.md", "README.md", "SPEC.md"):
             shutil.copyfile(ROOT / name, pack / name)
+        shutil.copytree(ROOT / "docs/cli", pack / "docs/cli")
+        shutil.copyfile(ROOT / "docs/cli-reference.md", pack / "docs/cli-reference.md")
         shutil.copyfile(ROOT / ".github/contest-checklist.md", pack / "contest-checklist.md")
 
         audit = gh("run", "view", ci["databaseId"], "--job", audit_job["databaseId"], "--log")
@@ -136,6 +152,8 @@ def main():
             f"- [Coverage]({coverage['url']})\n"
             f"- [Dependency audit]({ci['url']}/job/{audit_job['databaseId']})\n"
             f"- [Release workflow]({release_run['url']})\n"
+            f"- Crates.io publish job: {release_jobs.get('Publish crates.io workspace', 'unavailable')}\n"
+            f"- npm publish job: {release_jobs.get('Publish npm wrapper', 'unavailable')}\n"
             f"- [Published release]({release_url})\n"
             f"- [Homebrew formula](https://github.com/vaibhavdond/homebrew-tap/blob/main/Formula/envsync.rb)\n"
             f"- [Scoop manifest](https://github.com/vaibhavdond/scoop-bucket/blob/main/bucket/envsync.json)\n",

@@ -8,7 +8,7 @@ Print the EnvSync version and the current status of self-diagnostics.
 envsync doctor
 ```
 
-Self-diagnostics are a placeholder in version 0.1.0. Use `envsync check --verbose` for project drift diagnostics.
+Self-diagnostics are currently a placeholder. Use `envsync check --verbose` for project drift diagnostics.
 
 ## CLI help
 

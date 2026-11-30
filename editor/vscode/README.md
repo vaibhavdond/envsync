@@ -4,7 +4,7 @@ This extension associates the [EnvSync configuration schema](https://github.com/
 
 ## Install
 
-Download [envsync-toml-0.1.0.vsix](https://github.com/vaibhavdond/envsync/raw/refs/heads/master/editor/vscode/envsync-toml-0.1.0.vsix). In VS Code, run **Extensions: Install from VSIX** and select the downloaded file. Open an EnvSync config and hover over a key such as `versions` or `port`.
+Download [envsync-toml-0.1.1.vsix](https://github.com/vaibhavdond/envsync/raw/refs/heads/master/editor/vscode/envsync-toml-0.1.1.vsix). In VS Code, run **Extensions: Install from VSIX** and select the downloaded file. Open an EnvSync config and hover over a key such as `versions` or `port`.
 
 The schema association fetches the current schema from GitHub. To use a local schema for a particular file, add a `#:schema` comment pointing to your copy of the JSON Schema.
 

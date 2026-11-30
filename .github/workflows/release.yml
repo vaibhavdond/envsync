@@ -68,11 +68,10 @@ jobs:
           merge-multiple: true
       - name: Generate checksums
         run: |
-          shopt -s nullglob
-          extensions=(editor/vscode/*.vsix)
-          if (( ${#extensions[@]} )); then cp "${extensions[@]}" dist/; fi
+          extension="envsync-toml-${GITHUB_REF_NAME#v}.vsix"
+          cp "editor/vscode/$extension" dist/
           cd dist
-          sha256sum envsync-*.tar.gz envsync-*.zip *.vsix > sha256sums.txt
+          sha256sum envsync-*.tar.gz envsync-*.zip "$extension" > sha256sums.txt
       - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign and verify the checksum manifest
         working-directory: dist
