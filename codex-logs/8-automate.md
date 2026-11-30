@@ -2,17 +2,22 @@
 
 ## Summary
 
-- Configured weekly Dependabot updates for GitHub Actions and both Cargo workspaces.
-- Added a workflow to queue Dependabot patch and minor updates for squash merge behind GitHub’s required CI and Coverage checks. It verifies Dependabot metadata and ties the merge request to the reviewed head commit.
-- Added a generator that collects all eight stage logs, CI links, coverage reports, the audit log, and the published release assets. It checks the release hashes and validates the completed ZIP.
-- Added repository instructions and a [contest checklist](../.github/contest-checklist.md).
-- The existing Release-plz configuration remains available. Automatic version-bump pull requests were optional and were deferred.
+- Configured [Dependabot](../.github/dependabot.yml) to check GitHub Actions and both Cargo workspaces weekly.
+- Enabled squash auto-merge for patch and minor updates behind seven required GitHub Actions checks. A live patch update was queued for auto-merge and a major update was left for manual review.
+- Deferred optional Release-plz version-bump PR automation.
+- Created the [Evidence Pack generator](../scripts/generate-evidence-pack.sh). Its ZIP contains all eight stage logs, CI links, coverage reports, the dependency audit log, and the six published release files.
+- Added the [contest submission checklist](../.github/contest-checklist.md) and [repository instructions](../AGENTS.md).
 
 ## Verification
 
-- Verified that GitHub auto-merge is enabled and `master` requires seven GitHub Actions checks from CI and Coverage.
-- Ran the generator against the Stage 4 CI and Coverage runs and the signed `v0.1.0` release as a preflight. It produced a readable ZIP with all eight stage logs and four verified release payloads.
-- The submission archive includes `verification.md` with the exact CI, Coverage, audit, and Release runs selected for it.
+- All CI jobs passed on the automation commit. [CI run](https://github.com/vaibhavdond/envsync/actions/runs/46417917645)
+- Both crate coverage gates passed. [Coverage run](https://github.com/vaibhavdond/envsync/actions/runs/46417917423)
+- The generated ZIP passed its integrity check and contained all eight stage logs and all six release files. [Local evidence-pack.zip](C:/Users/Vaibhav/Downloads/GFGCodex/evidence-pack.zip)
+- The release and installer repositories are public. [v0.1.0 release](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0)
+
+## Commit
+
+- `c6f3061` — `[automate] Gate dependency updates and generate contest evidence`. [Automation commit](https://github.com/vaibhavdond/envsync/commit/c6f3061f443b795d24caafafe9e1b9c42c83ffa3)
 
 ## Conversation
 
@@ -52,3 +57,25 @@ I’ll check the repository’s CI and merge settings, then add Dependabot and b
 ### Codex update
 
 The generator now requires eight stage logs, successful CI and Coverage runs for the selected commit, a successful audit job, and checksum-matching release payloads. I’ll test it end to end and verify the repository’s auto-merge settings.
+
+### Codex update
+
+The preflight ZIP contains all eight logs, both coverage reports, the audit log, and the signed release payloads. GitHub created a major-update PR and a patch-update PR, so I can now check that the merge policy treats them differently.
+
+### Codex update
+
+Coverage, Linux, Windows, the dependency audit, and the release-image check have passed. GitHub still has the macOS and Dependabot jobs queued. I’ll wait for those before generating the final ZIP.
+
+### Codex update
+
+The Dependabot policy passed its first live check. It queued the patch update for auto-merge and skipped the major update. The macOS runner is still the last pending job for the submission commit.
+
+### Codex
+
+**Stage 8 is complete.** Pushed `[automate] Gate dependency updates and generate contest evidence` (`c6f3061`). The working tree is clean.
+
+[Download evidence-pack.zip](C:/Users/Vaibhav/Downloads/GFGCodex/evidence-pack.zip). I verified that it contains all eight stage logs, CI links, coverage reports, the dependency audit log, and all six release files. [CI](https://github.com/vaibhavdond/envsync/actions/runs/46417917645) and [Coverage](https://github.com/vaibhavdond/envsync/actions/runs/46417917423) passed on the automation commit. The [v0.1.0 release and installers](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0) are public.
+
+Dependabot checks GitHub Actions and Cargo dependencies weekly. In a live test, it queued a patch update behind seven required checks and skipped a major update. The optional Release-plz version-bump PR automation was deferred.
+
+The [submission checklist](C:/Users/Vaibhav/Downloads/GFGCodex/.github/contest-checklist.md) and `AGENTS.md` are in the repository. The contest submission itself remains pending.
