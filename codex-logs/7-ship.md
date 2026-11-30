@@ -1,0 +1,82 @@
+# Stage 7: SHIP — Evidence Log
+
+## Summary
+
+- Released v0.1.0 with binaries for Linux x86-64, Apple Silicon macOS, and Windows x86-64.
+- The tagged release workflow built, tested, and packaged the binaries, signed the checksum manifest, and published the release assets.
+- The release includes `sha256sums.txt` and the Sigstore verification bundle `sha256sums.txt.sigstore.json`.
+- Verified the hashes of all four payloads, including the three binary archives and the VSIX.
+
+## Installers Published
+
+- Homebrew formula published to `vaibhavdond/homebrew-tap`. Run `brew tap vaibhavdond/tap` before `brew install envsync`. [Formula](https://github.com/vaibhavdond/homebrew-tap/blob/main/Formula/envsync.rb)
+- Scoop manifest published to `vaibhavdond/scoop-bucket`. Run `scoop bucket add envsync https://github.com/vaibhavdond/scoop-bucket` before `scoop install envsync`. [Manifest](https://github.com/vaibhavdond/scoop-bucket/blob/main/bucket/envsync.json)
+- Crates.io publication is pending. The crates are marked `publish = false`, credentials were unavailable, and the license is unspecified.
+- The optional npm wrapper was skipped.
+
+## Verification
+
+- Downloaded the release, matched all four payload hashes against the checksum manifest, and ran the downloaded Windows binary. It reported version `0.1.0`.
+- Checked the Homebrew and Scoop manifest hashes against the release. Package-manager installation remains untested.
+- [Release](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0)
+- [Release workflow run](https://github.com/vaibhavdond/envsync/actions/runs/46415402728)
+
+## Commit
+
+- `1735d53` — `[ship] Document release installers and version workspace dependencies`. [Commit](https://github.com/vaibhavdond/envsync/commit/1735d53)
+
+## Conversation
+
+### User
+
+Stage 7 — SHIP: Release Workflow + Installers\
+\
+\### 1. Release Workflow (\`.github/workflows/release.yml\`)\
+\- Trigger: push tag \`v\*\`\
+\- Matrix: ubuntu-latest, macos-latest, windows-latest\
+\- Steps: build → test → package → sign → upload artifacts\
+\- Generate: \`envsync-\<version>-\<target>.tar.gz\` / \`.zip\`\
+\- Attach to GitHub Release with auto-generated changelog\
+\
+\### 2. Homebrew Formula\
+\- \`Formula/envsync.rb\` in homebrew-tap repo (or submit to homebrew-core)\
+\- \`brew install envsync\`\
+\
+\### 3. Scoop Manifest\
+\- \`bucket/envsync.json\` in scoop bucket\
+\- \`scoop install envsync\`\
+\
+\### 4. npm Package (optional wrapper)\
+\- \`@envsync/cli\` — downloads platform binary postinstall\
+\- \`npm install -g @envsync/cli\`\
+\
+\### 5. Cargo Publish\
+\- \`cargo publish --workspace\` (crates.io)\
+\
+\### 6. Checksums + Signatures\
+\- \`sha256sums.txt\` for all artifacts\
+\- Cosign/GPG sign (optional for contest)\
+\
+\---\
+\
+All commits with "[ship]" prefix. Push when done.\
+\
+Let me know when complete.
+
+### Codex update
+
+I’ll inspect the release template and publishing setup, then build and verify the tagged release and installers.
+
+### Codex update
+
+The `v0.1.0` release is already live. I verified all four payload hashes and ran the downloaded Windows binary. The Homebrew tap and Scoop bucket exist but are empty, so I’ll populate them with installers pinned to those release hashes.
+
+### Codex
+
+**EnvSync v0.1.0 is live.** The tag workflow built, tested, and packaged binaries for Linux x86-64, Apple Silicon macOS, and Windows x86-64. It published the archives and VSIX with a Sigstore-signed checksum manifest. I downloaded the release, matched all four payload hashes, and ran the released Windows binary. [Release](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0) · [Release workflow run](https://github.com/vaibhavdond/envsync/actions/runs/46415402728)
+
+Published the [Homebrew formula](https://github.com/vaibhavdond/homebrew-tap/blob/main/Formula/envsync.rb) and [Scoop manifest](https://github.com/vaibhavdond/scoop-bucket/blob/main/bucket/envsync.json). I verified their hashes against the release. The package-manager install commands remain untested.
+
+Crates.io publication is pending. Cargo’s dry run found all four crates marked `publish = false`, no publishing credentials were available, and the project license is unspecified. The optional npm wrapper was skipped.
+
+Pushed the installer docs and versioned workspace dependencies in `[ship]` commit `1735d53`. The working tree is clean.
