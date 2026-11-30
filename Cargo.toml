@@ -6,6 +6,7 @@ resolver = "2"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
+publish = false
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -24,5 +25,3 @@ clap_complete = "4.5"
 anstyle = "1"
 indicatif = "0.17"
 colored = "2"
-ratatui = "0.29"
-crossterm = "0.28"

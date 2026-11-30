@@ -1,0 +1,11 @@
+[workspace]
+changelog_update = false
+publish = false
+git_release_enable = false
+release_always = false
+
+[[package]]
+name = "envsync-cli"
+changelog_update = true
+changelog_path = "CHANGELOG.md"
+changelog_include = ["envsync-config", "envsync-core", "envsync-action"]

@@ -71,6 +71,12 @@ pub fn scan(spec: &EnvSpec, root: &Path) -> Result<Scan, ScanError> {
 }
 
 pub(crate) fn probe_runtime(name: &str, root: &Path) -> Result<Option<VersionInfo>, ScanError> {
+    if name == "python" && cfg!(windows) {
+        return match probe_version("python", &["--version"], root)? {
+            Some(version) => Ok(Some(version)),
+            None => probe_version("py", &["--version"], root),
+        };
+    }
     let (exec, args): (&str, &[&str]) = match name {
         "go" => ("go", &["version"]),
         "rust" => ("rustc", &["--version"]),
@@ -125,13 +131,11 @@ fn probe_version(exec: &str, args: &[&str], root: &Path) -> Result<Option<Versio
             .map_err(|_| ScanError::Probe("kubectl client version response".to_owned()))?;
         data["clientVersion"]["gitVersion"]
             .as_str()
-            .and_then(parse_version)
+            .and_then(|token| parse_version(exec, token))
     } else {
-        [output.stdout, output.stderr].iter().find_map(|bytes| {
-            String::from_utf8_lossy(bytes)
-                .split_whitespace()
-                .find_map(parse_version)
-        })
+        [output.stdout, output.stderr]
+            .iter()
+            .find_map(|bytes| version_from_banner(exec, &String::from_utf8_lossy(bytes)))
     };
     let version = version.ok_or_else(|| ScanError::Probe(format!("{exec} version response")))?;
     Ok(Some(VersionInfo {
@@ -141,8 +145,52 @@ fn probe_version(exec: &str, args: &[&str], root: &Path) -> Result<Option<Versio
     }))
 }
 
-fn parse_version(token: &str) -> Option<String> {
+fn version_from_banner(exec: &str, banner: &str) -> Option<String> {
+    if exec == "java" {
+        return banner.lines().find_map(|line| {
+            let mut fields = line.split_whitespace();
+            if !matches!(fields.next()?, "openjdk" | "java") {
+                return None;
+            }
+            let token = fields.next()?;
+            parse_version(
+                exec,
+                if token == "version" {
+                    fields.next()?
+                } else {
+                    token
+                },
+            )
+        });
+    }
+    if exec == "deno" {
+        return banner.lines().find_map(|line| {
+            let mut fields = line.split_whitespace();
+            (fields.next()? == "deno").then_some(())?;
+            parse_version(exec, fields.next()?)
+        });
+    }
+    banner
+        .split_whitespace()
+        .find_map(|token| parse_version(exec, token))
+}
+
+fn parse_version(exec: &str, token: &str) -> Option<String> {
     let token = token.trim_matches(['"', ',', '(', ')']);
+    if exec == "java" {
+        if let Some(update) = token.strip_prefix("1.8.0_") {
+            return Version::parse(&format!("8.0.{update}"))
+                .ok()
+                .map(|value| value.to_string());
+        }
+        if let Some((main, build)) = token.rsplit_once('.') {
+            if Version::parse(main).is_ok() && build.bytes().all(|byte| byte.is_ascii_digit()) {
+                return Version::parse(&format!("{main}+{build}"))
+                    .ok()
+                    .map(|value| value.to_string());
+            }
+        }
+    }
     let token = token
         .strip_prefix("go")
         .or_else(|| token.strip_prefix('v'))
@@ -150,14 +198,34 @@ fn parse_version(token: &str) -> Option<String> {
     if let Ok(version) = Version::parse(token) {
         return Some(version.to_string());
     }
+    let channels: &[(&str, &str)] = match exec {
+        "go" => &[("beta", "beta"), ("rc", "rc")],
+        "python" | "python3" | "py" => &[("a", "alpha"), ("b", "beta"), ("rc", "rc")],
+        _ => &[],
+    };
+    for &(marker, channel) in channels {
+        if let Some((base, sequence)) = token.split_once(marker) {
+            if let Ok(sequence) = sequence.parse::<u64>() {
+                let base = parse_release(base)?;
+                return Version::parse(&format!("{base}-{channel}.{sequence}"))
+                    .ok()
+                    .map(|value| value.to_string());
+            }
+        }
+    }
+    parse_release(token).map(|value| value.to_string())
+}
+
+fn parse_release(token: &str) -> Option<Version> {
+    if let Ok(version) = Version::parse(token) {
+        return Some(version);
+    }
     // Go and some tools omit the patch in their initial release.
     let (major, minor) = token.split_once('.')?;
     if major.bytes().all(|byte| byte.is_ascii_digit())
         && minor.bytes().all(|byte| byte.is_ascii_digit())
     {
-        return Version::parse(&format!("{token}.0"))
-            .ok()
-            .map(|value| value.to_string());
+        return Version::parse(&format!("{token}.0")).ok();
     }
     None
 }
@@ -261,4 +329,30 @@ struct HostConfig {
 #[serde(rename_all = "PascalCase")]
 struct PortBinding {
     host_port: String,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::version_from_banner;
+
+    #[test]
+    fn normalizes_runtime_version_banners() {
+        let cases = [
+            ("python3", "Python 3.14.0rc2", "3.14.0-rc.2"),
+            ("go", "go version go1.25rc1 linux/amd64", "1.25.0-rc.1"),
+            ("go", "go version go1.25 windows/amd64", "1.25.0"),
+            ("rustc", "rustc 1.82.0 (f6e511eec 2024-10-15)", "1.82.0"),
+            ("java", "java version \"1.8.0_442\"", "8.0.442"),
+            (
+                "java",
+                "openjdk version \"21.0.3.1\" 2024-04-16",
+                "21.0.3+1",
+            ),
+            ("bun", "1.2.1", "1.2.1"),
+            ("deno", "v8 13.0.0\ndeno 2.1.3", "2.1.3"),
+        ];
+        for (exec, banner, expected) in cases {
+            assert_eq!(version_from_banner(exec, banner).as_deref(), Some(expected));
+        }
+    }
 }

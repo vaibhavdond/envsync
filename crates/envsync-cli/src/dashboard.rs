@@ -66,7 +66,7 @@ pub fn show(diff: &Diff) -> Result<()> {
                 "Expected",
                 "Observed",
             ]))
-            .row_highlight_style(Style::new().add_modifier(Modifier::REVERSED))
+            .highlight_style(Style::new().add_modifier(Modifier::REVERSED))
             .block(Block::bordered().title(title));
             frame.render_stateful_widget(table, frame.area(), &mut state);
         })?;

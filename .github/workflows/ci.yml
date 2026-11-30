@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    name: Workspace on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo build --workspace --locked
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  dependencies:
+    name: Dependency audit and policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit,cargo-deny
+      - run: cargo audit
+      - run: cargo deny --locked check bans licenses sources
+
+  action-image:
+    name: Action image on Rust 1.82
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build --tag envsync-action:ci .
+      - name: Check SARIF and both gating modes
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture=tests/fixtures/node-drift/envsync.toml
+          docker run --rm --volume "$PWD:/repo:ro" --workdir /repo envsync-action:ci \
+            --config "$fixture" --fail-on-drift false > "$RUNNER_TEMP/envsync.sarif"
+          jq -e '.version == "2.1.0" and (.runs[0].results | length > 0)' "$RUNNER_TEMP/envsync.sarif"
+          status=0
+          docker run --rm --volume "$PWD:/repo:ro" --workdir /repo envsync-action:ci \
+            --config "$fixture" --fail-on-drift true > /dev/null || status=$?
+          test "$status" -eq 1

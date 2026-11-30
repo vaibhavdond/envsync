@@ -1,0 +1,5 @@
+[versions]
+node = "22.12.0"
+
+[env_vars]
+required = ["ENVSYNC_FIXTURE_DATABASE", "ENVSYNC_FIXTURE_CACHE"]

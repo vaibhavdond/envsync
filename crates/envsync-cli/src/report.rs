@@ -1,4 +1,6 @@
 use std::{
+    collections::BTreeMap,
+    fs,
     io::{self, Write},
     path::Path,
 };
@@ -7,6 +9,7 @@ use colored::Colorize;
 use envsync_config::OutputFormat;
 use envsync_core::{Category, Diff, Severity};
 use serde_json::json;
+use toml::Spanned;
 
 use crate::{printable, sarif_path, Result};
 
@@ -61,6 +64,8 @@ pub fn category(category: Category) -> &'static str {
 
 fn sarif(diff: &Diff, config: &Path) -> serde_json::Value {
     let uri = sarif_path(config);
+    let source = fs::read_to_string(config).ok();
+    let locations = source.as_deref().and_then(ConfigLocations::parse);
     let categories = [
         Category::Runtime,
         Category::Tool,
@@ -81,6 +86,12 @@ fn sarif(diff: &Diff, config: &Path) -> serde_json::Value {
             Severity::Warning => "warning",
             Severity::Info => "note",
         };
+        let mut location = json!({"artifactLocation": {"uri": uri}});
+        if let Some((line, column)) = locations.as_ref().and_then(|locations| {
+            locations.position(entry.category, &entry.key)
+        }) {
+            location["region"] = json!({"startLine": line, "startColumn": column});
+        }
         json!({
             "ruleId": format!("envsync/{}", category(entry.category)),
             "level": level,
@@ -88,7 +99,7 @@ fn sarif(diff: &Diff, config: &Path) -> serde_json::Value {
                 "{}: expected {}, observed {}. {}",
                 entry.key, entry.expected, entry.actual.as_deref().unwrap_or("missing"), entry.fix_hint
             )},
-            "locations": [{"physicalLocation": {"artifactLocation": {"uri": uri}}}]
+            "locations": [{"physicalLocation": location}]
         })
     }).collect();
     json!({
@@ -99,4 +110,52 @@ fn sarif(diff: &Diff, config: &Path) -> serde_json::Value {
             "results": results
         }]
     })
+}
+
+struct ConfigLocations<'a> {
+    text: &'a str,
+    tables: SpannedConfig,
+}
+
+impl<'a> ConfigLocations<'a> {
+    fn parse(text: &'a str) -> Option<Self> {
+        Some(Self {
+            text,
+            tables: toml::from_str(text).ok()?,
+        })
+    }
+
+    fn position(&self, category: Category, key: &str) -> Option<(usize, usize)> {
+        let location = match category {
+            Category::Runtime => self.tables.versions.get(key)?.span(),
+            Category::Tool => self.tables.tools.get(key)?.span(),
+            Category::Service => self.tables.services.get(key)?.span(),
+            Category::EnvVar => self
+                .tables
+                .env_vars
+                .required
+                .iter()
+                .find(|value| value.get_ref() == key)?
+                .span(),
+        };
+        let prefix = self.text.get(..location.start)?;
+        let line = prefix.bytes().filter(|&byte| byte == b'\n').count() + 1;
+        let column = prefix.rsplit('\n').next()?.chars().count() + 1;
+        Some((line, column))
+    }
+}
+
+#[derive(Default, serde::Deserialize)]
+#[serde(default)]
+struct SpannedConfig {
+    versions: BTreeMap<String, Spanned<String>>,
+    tools: BTreeMap<String, Spanned<String>>,
+    services: BTreeMap<String, Spanned<toml::Value>>,
+    env_vars: RequiredLocations,
+}
+
+#[derive(Default, serde::Deserialize)]
+#[serde(default)]
+struct RequiredLocations {
+    required: Vec<Spanned<String>>,
 }

@@ -1,0 +1,2 @@
+[services]
+redis = { image = "redis:7-alpine", port = 6379 }
