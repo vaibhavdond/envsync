@@ -1,0 +1,17 @@
+name: EnvSync
+description: Check declared environment requirements inside the EnvSync action container and emit SARIF.
+inputs:
+  config:
+    description: Path to envsync.toml, relative to the GitHub workspace.
+    default: envsync.toml
+  fail-on-drift:
+    description: Fail the step when the check reports drift.
+    default: "true"
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --config
+    - ${{ inputs.config }}
+    - --fail-on-drift
+    - ${{ inputs['fail-on-drift'] }}

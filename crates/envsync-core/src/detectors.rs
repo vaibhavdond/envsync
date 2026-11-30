@@ -2,11 +2,11 @@ mod node;
 
 use std::path::Path;
 
-use crate::{Detector, Source, VersionInfo};
+use crate::{scan::probe_runtime, Detector, Source, VersionInfo};
 
 pub use node::{NodeDetection, NodeDetector};
 
-macro_rules! detector_stubs {
+macro_rules! system_detectors {
     ($($detector:ident => $name:literal),+ $(,)?) => {
         $(
             #[derive(Debug, Clone, Copy, Default)]
@@ -17,19 +17,19 @@ macro_rules! detector_stubs {
                     $name
                 }
 
-                fn detect(&self, _root: &Path) -> Option<VersionInfo> {
-                    None
+                fn detect(&self, root: &Path) -> Option<VersionInfo> {
+                    probe_runtime($name, root).ok().flatten()
                 }
 
                 fn priority(&self) -> &'static [Source] {
-                    &[]
+                    &[Source::System]
                 }
             }
         )+
     };
 }
 
-detector_stubs!(
+system_detectors!(
     PythonDetector => "python",
     GoDetector => "go",
     RustDetector => "rust",

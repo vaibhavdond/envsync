@@ -1,0 +1,23 @@
+[versions]
+node = "22.12.0"
+python = "3.13.0"
+go = "1.23.1"
+rust = "1.82.0"
+
+[tools]
+docker = ">=27.0"
+kubectl = ">=1.30"
+
+[env_vars]
+required = ["DATABASE_URL", "REDIS_URL"]
+optional = ["LOG_LEVEL"]
+[env_vars.defaults]
+LOG_LEVEL = "info"
+
+[services]
+postgres = { image = "postgres:16", port = 5432 }
+redis = { image = "redis:7-alpine", port = 6379 }
+
+[hooks]
+pre_commit = true
+ci_gate = true

@@ -1,5 +1,6 @@
 mod detectors;
 mod diff;
+mod scan;
 
 use std::{
     collections::BTreeMap,
@@ -13,6 +14,7 @@ pub use detectors::{
     PythonDetector, RustDetector,
 };
 pub use diff::{Category, Diff, DiffEntry, Differ, Severity};
+pub use scan::{scan, Scan, ScanError};
 
 pub trait Detector {
     fn name(&self) -> &'static str;
