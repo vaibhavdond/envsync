@@ -11,13 +11,29 @@ EnvSync is a local-first CLI that detects development environment drift, preview
 
 | Channel | Availability |
 | --- | --- |
-| Homebrew | Listing pending |
-| Scoop | Listing pending |
-| npm | Package pending |
-| Cargo | Install from a checkout with Rust 1.82 or newer |
-| Binary | Download the Ubuntu, macOS, or Windows artifact from the verified CI run. GitHub requires sign-in for artifact downloads. |
+| Homebrew | Apple Silicon macOS and x86-64 Linux via the [EnvSync tap](https://github.com/vaibhavdond/homebrew-tap) |
+| Scoop | x86-64 Windows via the [EnvSync bucket](https://github.com/vaibhavdond/scoop-bucket) |
+| npm | Registry package pending |
+| Cargo | Install from a checkout with Rust 1.82 or newer. Crates.io publication is pending. |
+| Binary | Download a signed-checksum release archive for your platform |
 
-[Verified binary artifacts](https://github.com/vaibhavdond/envsync/actions/runs/46408581895#artifacts)
+[EnvSync v0.1.0 release and signed checksums](https://github.com/vaibhavdond/envsync/releases/tag/v0.1.0)
+
+### Homebrew
+
+```sh
+brew tap vaibhavdond/tap
+brew install envsync
+```
+
+### Scoop
+
+```powershell
+scoop bucket add envsync https://github.com/vaibhavdond/scoop-bucket
+scoop install envsync
+```
+
+### Cargo and standalone binaries
 
 From the repository root, install with Cargo.
 
@@ -26,7 +42,16 @@ cargo install --locked --path crates/envsync-cli
 envsync --version
 ```
 
-For a CI artifact, extract it and place the executable on your PATH. On macOS or Linux, restore its executable permission with `chmod +x envsync`.
+For a release archive, extract it and place the executable on your PATH. The release includes `sha256sums.txt` and a Sigstore bundle. Verify the bundle before comparing the archive’s SHA-256 hash. This example verifies the `v0.1.0` checksum manifest.
+
+```sh
+cosign verify-blob --bundle sha256sums.txt.sigstore.json \
+  --certificate-identity 'https://github.com/vaibhavdond/envsync/.github/workflows/release.yml@refs/tags/v0.1.0' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  sha256sums.txt
+```
+
+Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash -Algorithm SHA256` on Windows to calculate the archive hash. Compare it with the entry for that filename in the verified manifest.
 
 ## Quickstart
 

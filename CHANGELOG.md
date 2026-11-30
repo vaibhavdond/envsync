@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Published Homebrew and Scoop installers for the `v0.1.0` archives.
+
 ## 0.1.0
 
 Initial release. Entries summarize the repository’s stage-prefixed commit history.
