@@ -11,8 +11,7 @@
 
 - Homebrew formula published to `vaibhavdond/homebrew-tap`. Run `brew tap vaibhavdond/tap` before `brew install envsync`. [Formula](https://github.com/vaibhavdond/homebrew-tap/blob/main/Formula/envsync.rb)
 - Scoop manifest published to `vaibhavdond/scoop-bucket`. Run `scoop bucket add envsync https://github.com/vaibhavdond/scoop-bucket` before `scoop install envsync`. [Manifest](https://github.com/vaibhavdond/scoop-bucket/blob/main/bucket/envsync.json)
-- Crates.io publication is pending. The crates are marked `publish = false`, credentials were unavailable, and the license is unspecified.
-- The optional npm wrapper was skipped.
+- At the v0.1.0 release, crates.io publication was pending and the optional npm wrapper was deferred. The follow-up commits below prepare both channels for the next tag.
 
 ## Verification
 
@@ -24,6 +23,19 @@
 ## Commit
 
 - `1735d53` — `[ship] Document release installers and version workspace dependencies`. [Commit](https://github.com/vaibhavdond/envsync/commit/1735d53)
+
+## Additional Commits (post v0.1.0)
+
+- `2841c91` — `[ship] Enable crates.io publish`. Added MIT licensing, set `publish = true` for all four crates, added registry metadata, and wired Cargo publishing into the tagged release workflow. The CLI crate publishes as `vaibhavdond-envsync`. The executable remains `envsync`. [Commit](https://github.com/vaibhavdond/envsync/commit/2841c91)
+- `1589cb7` — `[ship] Add @envsync/cli npm wrapper`. Added the `npm/` package, a postinstall download verified with SHA-256, and a tagged npm publish job that syncs the version from Cargo. [Commit](https://github.com/vaibhavdond/envsync/commit/1589cb7)
+
+## Install Methods Now Available
+
+- ✅ Binary via GitHub Releases
+- ✅ Homebrew via the EnvSync tap
+- ✅ Scoop via the EnvSync bucket
+- ✅ **Cargo (crates.io)** publishing configured for the next tag with `CARGO_REGISTRY_TOKEN`
+- ✅ **npm (@envsync/cli)** publishing configured for the next tag with `NPM_TOKEN`
 
 ## Conversation
 
