@@ -73,7 +73,7 @@ jobs:
           if (( ${#extensions[@]} )); then cp "${extensions[@]}" dist/; fi
           cd dist
           sha256sum envsync-*.tar.gz envsync-*.zip *.vsix > sha256sums.txt
-      - uses: sigstore/cosign-installer@v4.1.0
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign and verify the checksum manifest
         working-directory: dist
         run: |
