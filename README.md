@@ -123,3 +123,7 @@ Install the EnvSync VSIX for TOML highlighting and configuration hover through i
 The Coverage workflow measures production line coverage with Cargo Tarpaulin and requires at least 90% in each of `envsync-config` and `envsync-core`. Each run publishes JSON and HTML reports as the `tarpaulin-coverage` artifact.
 
 [Changelog](CHANGELOG.md)
+
+## Contest evidence
+
+[Submission checklist and Evidence Pack generator](.github/contest-checklist.md) · [Codex stage logs](codex-logs/)
